@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+</head>
+<script>
+	function display(col){
+		if(col=='r')
+			document.getElementById("id1").innerHTML="<font color=red>Lakshya"
+		if(col=='g')
+			document.getElementById("id1").innerHTML="<font color=green>Lakshya"
+		if(col=='b')
+			document.getElementById("id1").innerHTML="<font color=blue>Lakshya"
+	}
+
+</script>
+<body>
+<input type="button" value="red" onclick="display('r')">
+
+<input type="button" value="green" onclick="display('g')">
+
+<input type="button" value="blue" onclick="display('b')">
+<p id=id1></p>
+</body>
+</html>
