@@ -1,5 +1,13 @@
 fetch("https://dummyjson.com/users")
-.then(response => response.json())
+.then(response => {
+    if(!response.ok){
+        throw new Error(
+            `Request failed with status: ${response.status}`
+        );
+    }
+
+    return response.json();
+})
 .then(data =>{
     let output = " ";
     data.users.forEach(user=>{
@@ -79,5 +87,20 @@ fetch("https://dummyjson.com/users")
         </div>
         `;
     });
+
     document.getElementById("users").innerHTML = output;
+})
+
+.catch(error =>{
+    console.log("Failed to fetch user data:", error);
 });
+
+/*.catch(error => {
+    console.error("Error fetching users:", error);
+
+    document.getElementById("users").innerHTML = `
+        <p class="error">
+            Failed to load user data. Please try again later.
+        </p>
+    `;
+});*/
