@@ -1,3 +1,5 @@
+//const apiUrl = "https://dummyjson.com/users";
+//fetch(apiUrl)
 fetch("https://dummyjson.com/users")
 .then(response => {
     if(!response.ok){
